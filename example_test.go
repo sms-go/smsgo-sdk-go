@@ -80,7 +80,7 @@ func ExampleClient_GetBalance() {
 		log.Fatal(err)
 	}
 	for _, t := range types {
-		fmt.Printf("#%d %s R$%.2f\n", t.ID, t.Name, t.Price)
+		fmt.Printf("#%d %s (legacy reference R$%.4f)\n", t.ID, t.Name, t.Price)
 	}
 }
 

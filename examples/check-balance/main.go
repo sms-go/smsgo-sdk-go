@@ -37,6 +37,7 @@ func main() {
 		if t.Sale != nil {
 			price = *t.Sale
 		}
-		fmt.Printf("  #%d %s — R$ %.4f\n", t.ID, t.Name, price)
+		// Legacy fixed reference in BRL; the charge is 1 credit per segment.
+		fmt.Printf("  #%d %s — reference R$ %.4f\n", t.ID, t.Name, price)
 	}
 }

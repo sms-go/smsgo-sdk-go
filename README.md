@@ -129,7 +129,7 @@ mode, _ := sandbox.ResolveMode(ctx) // smsgo.ModeTest  (or sandbox.Mode() after 
 
 ```go
 bal, _ := client.GetBalance(ctx)     // { Balance: 1500, Currency: "credits", Company } — 1 credit = 1 SMS segment
-types, _ := client.GetSMSTypes(ctx)  // []SMSTypeItem{ ID, Name, Price, Sale } — ID goes in SMSTypeID
+types, _ := client.GetSMSTypes(ctx)  // []SMSTypeItem{ ID, Name, Price, Sale } — ID goes in SMSTypeID; Price is a legacy BRL reference
 ```
 
 ## Buy credits (off-session)
@@ -138,7 +138,7 @@ Charges a **saved card** without opening the panel (the card is registered in
 the panel via Stripe; the API only charges an already-saved one).
 
 ```go
-plans, _ := client.Billing.Plans(ctx) // tiers by range
+plans, _ := client.Billing.Plans(ctx) // tiers by range; prices in the account currency (BRL or USD; see Currency)
 cards, _ := client.Billing.Cards(ctx) // last 4 digits
 
 receipt, _ := client.Billing.Purchase(ctx, smsgo.PurchaseParams{Quantity: 5000})
