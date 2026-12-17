@@ -295,7 +295,7 @@ type InvoicesParams struct {
 
 // PurchaseParams are the parameters for [BillingResource.Purchase].
 type PurchaseParams struct {
-	// Quantity of credits (250–1,000,000). Ignored when PlanID is set.
+	// Quantity of credits (500–1,000,000). Ignored when PlanID is set.
 	Quantity int `json:"quantity,omitempty"`
 	// PlanID is a package UUID (tier). Takes priority over Quantity.
 	PlanID string `json:"plan_id,omitempty"`
