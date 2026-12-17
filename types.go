@@ -183,9 +183,11 @@ type SMSTypeItem struct {
 	// ID is the value to pass as SMSTypeID.
 	ID   int    `json:"id"`
 	Name string `json:"name"`
-	// Price is the unit price (BRL).
+	// Price is a legacy, fixed reference price in BRL, the same for every
+	// account. It is not what you are charged: each segment costs 1 credit,
+	// whatever the type.
 	Price float64 `json:"price"`
-	// Sale is the promotional unit price (BRL), if any.
+	// Sale is the legacy promotional reference price in BRL, if any.
 	Sale *float64 `json:"sale"`
 }
 
@@ -238,15 +240,19 @@ type WebhookUpdate struct {
 
 // Plan is a recharge tier from [BillingResource.Plans].
 type Plan struct {
-	ID       string  `json:"id"`
-	Quantity int     `json:"quantity"`
-	Price    float64 `json:"price"`
-	Sale     float64 `json:"sale"`
-	// Unit is the effective unit price (BRL).
+	ID       string `json:"id"`
+	Quantity int    `json:"quantity"`
+	// Price is the price per credit, in the account currency (BRL or USD; see Currency).
+	Price float64 `json:"price"`
+	// Sale is the promotional price per credit, in the account currency (BRL or USD; see Currency); 0 means no promotion.
+	Sale float64 `json:"sale"`
+	// Unit is the effective unit price, in the account currency (BRL or USD; see Currency).
 	Unit float64 `json:"unit"`
-	// Total of the package (BRL).
+	// Total of the package, in the account currency (BRL or USD; see Currency).
 	Total   float64 `json:"total"`
 	Popular bool    `json:"popular"`
+	// Currency of the package amounts (lowercase ISO 4217: "brl" or "usd").
+	Currency string `json:"currency"`
 }
 
 // Card is a saved card from [BillingResource.Cards].
@@ -310,10 +316,13 @@ type PurchaseResult struct {
 	// Status "succeeded" already credited the balance; "processing" confirms via webhook.
 	Status      string `json:"status"`
 	InvoiceUUID string `json:"invoiceUuid"`
-	// Total charged (BRL).
+	// Total charged, in the account currency (BRL or USD; see Currency).
 	Total           float64 `json:"total"`
 	Quantity        int     `json:"quantity"`
 	PaymentIntentID string  `json:"paymentIntentId"`
+	// Currency of Total (lowercase ISO 4217: "brl" or "usd"). Empty on servers
+	// that predate this field.
+	Currency string `json:"currency"`
 }
 
 /* -------------------------------------------------------------------------- */

@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 
 	"github.com/sms-go/smsgo-sdk-go"
 )
@@ -42,8 +43,13 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("purchase %s: R$ %.2f for %d credits (invoice %s)\n",
-		receipt.Status, receipt.Total, receipt.Quantity, receipt.InvoiceUUID)
+	// Total is in the account currency (BRL or USD); older servers omit Currency.
+	currency := strings.ToUpper(receipt.Currency)
+	if currency == "" {
+		currency = "BRL"
+	}
+	fmt.Printf("purchase %s: %s %.2f for %d credits (invoice %s)\n",
+		receipt.Status, currency, receipt.Total, receipt.Quantity, receipt.InvoiceUUID)
 
 	// Keep the balance topped up automatically.
 	enabled := true
