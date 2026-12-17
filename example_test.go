@@ -73,7 +73,7 @@ func ExampleClient_GetBalance() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("%g %s\n", bal.Balance, bal.Currency) // e.g. 1500 credits
+	fmt.Printf("%.0f %s\n", bal.Balance, bal.Currency) // e.g. 1500 credits
 
 	types, err := client.GetSMSTypes(ctx)
 	if err != nil {

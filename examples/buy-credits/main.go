@@ -64,5 +64,5 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("auto-recharge enabled=%v threshold=%g credits\n", cfg.Enabled, cfg.Threshold)
+	fmt.Printf("auto-recharge enabled=%v threshold=%.0f credits\n", cfg.Enabled, cfg.Threshold)
 }

@@ -25,7 +25,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("balance: %g %s (%s)\n", bal.Balance, bal.Currency, bal.Company.Name)
+	fmt.Printf("balance: %.0f %s (%s)\n", bal.Balance, bal.Currency, bal.Company.Name)
 
 	types, err := client.GetSMSTypes(ctx)
 	if err != nil {
