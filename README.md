@@ -7,10 +7,10 @@
 Official **Go** SDK for [SMSGo](https://smsgo.com.br) — the simple SMS API for Brazil. Send **OTP/2FA, transactional alerts and campaigns** in a few lines of Go.
 
 - ⚡ **Integrates in minutes** — auth handled for you (no manual token ritual).
-- 💸 **No monthly fee** — prepaid credits that don't expire, priced in BRL.
+- 💸 **No monthly fee** — prepaid credits that don't expire, priced in BRL (USD for companies outside Brazil).
 - 🇧🇷 **Brazil-first** — optimized delivery for Vivo, Claro, TIM, Oi and other carriers.
 - 🟢 **Zero dependencies** — standard library only. Fully typed.
-- 🎁 **R$ 10 free** on sign-up — test without a card.
+- 🎁 **10 free SMS** on sign-up — test without a card.
 
 > New account and key at **[smsgo.com.br](https://smsgo.com.br)** → panel → **My account → API**.
 
@@ -128,7 +128,7 @@ mode, _ := sandbox.ResolveMode(ctx) // smsgo.ModeTest  (or sandbox.Mode() after 
 ## Balance and catalog
 
 ```go
-bal, _ := client.GetBalance(ctx)     // { Balance: 9.3, Currency: "BRL", Company }
+bal, _ := client.GetBalance(ctx)     // { Balance: 1500, Currency: "credits", Company } — 1 credit = 1 SMS segment
 types, _ := client.GetSMSTypes(ctx)  // []SMSTypeItem{ ID, Name, Price, Sale } — ID goes in SMSTypeID
 ```
 
@@ -155,17 +155,17 @@ invoices, _ := client.Billing.Invoices(ctx, smsgo.InvoicesParams{Page: 1})
 Optional fields are pointers so unset values are stripped from the request:
 
 ```go
-enabled, threshold, qty := true, 5.0, 5000
-alertOn, alertAt := true, 15.0
+enabled, threshold, qty := true, 500.0, 5000
+alertOn, alertAt := true, 1000.0
 cardID := "<uuid>"
 
 _, err := client.SetAutoRecharge(ctx, smsgo.AutoRechargeUpdate{
 	Enabled:        &enabled,
-	Threshold:      &threshold, // recharge when balance ≤ R$ 5
+	Threshold:      &threshold, // recharge when balance ≤ 500 credits
 	PlanQuantity:   &qty,       // credits per recharge
 	CardID:         &cardID,    // required to enable
 	AlertEnabled:   &alertOn,
-	AlertThreshold: &alertAt,   // e-mail when balance ≤ R$ 15
+	AlertThreshold: &alertAt,   // e-mail when balance ≤ 1000 credits
 })
 cfg, _ := client.GetAutoRecharge(ctx)
 ```
@@ -281,7 +281,7 @@ unknown statuses to `http_<status>`.)
 
 **Account**
 
-- `GetBalance(ctx) (*Balance, error)`.
+- `GetBalance(ctx) (*Balance, error)` — balance in credits (1 credit = 1 SMS segment).
 - `GetAutoRecharge(ctx)` / `SetAutoRecharge(ctx, AutoRechargeUpdate) (*AutoRechargeConfig, error)`.
 - `GetWebhook(ctx)` / `SetWebhook(ctx, WebhookUpdate) (*WebhookConfig, error)`.
 - `Mode() AuthMode` / `ResolveMode(ctx) (AuthMode, error)`.
@@ -320,8 +320,8 @@ and render on [pkg.go.dev](https://pkg.go.dev/github.com/sms-go/smsgo-sdk-go).
 
 ## Migrating from TotalVoice / Twilio?
 
-SMSGo focuses on **simple DX and BRL pricing**. No sender registration to start,
-no dollar billing, credits that don't expire. Full API docs:
+SMSGo focuses on **simple DX and BRL pricing** (USD for companies outside
+Brazil). No sender registration to start, credits that don't expire. Full API docs:
 **[smsgo.apidog.io](https://smsgo.apidog.io/)**.
 
 ## License

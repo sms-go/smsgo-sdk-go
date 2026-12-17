@@ -172,7 +172,8 @@ func (c *Client) GetSMSTypes(ctx context.Context) ([]SMSTypeItem, error) {
 
 /* --- Account ------------------------------------------------------------ */
 
-// GetBalance returns the monetary balance (BRL) plus basic account data.
+// GetBalance returns the balance in credits (1 credit = 1 SMS segment) plus
+// basic account data.
 func (c *Client) GetBalance(ctx context.Context) (*Balance, error) {
 	var out Balance
 	if err := c.do(ctx, http.MethodGet, "/v1/account/balance", nil, &out); err != nil {

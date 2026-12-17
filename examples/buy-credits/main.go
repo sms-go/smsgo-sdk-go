@@ -47,11 +47,11 @@ func main() {
 
 	// Keep the balance topped up automatically.
 	enabled := true
-	threshold := 5.0
+	threshold := 500.0
 	planQty := 5000
 	cardID := cards[0].ID
 	alertEnabled := true
-	alertThreshold := 15.0
+	alertThreshold := 1000.0
 
 	cfg, err := client.SetAutoRecharge(ctx, smsgo.AutoRechargeUpdate{
 		Enabled:        &enabled,
@@ -64,5 +64,5 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("auto-recharge enabled=%v threshold=R$%.2f\n", cfg.Enabled, cfg.Threshold)
+	fmt.Printf("auto-recharge enabled=%v threshold=%.0f credits\n", cfg.Enabled, cfg.Threshold)
 }
