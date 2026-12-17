@@ -171,8 +171,9 @@ type Company struct {
 
 // Balance is returned by [Client.GetBalance].
 type Balance struct {
-	// Balance available, in BRL.
-	Balance  float64 `json:"balance"`
+	// Balance available, in credits (1 credit = 1 SMS segment).
+	Balance float64 `json:"balance"`
+	// Currency is the unit of Balance; always "credits".
 	Currency string  `json:"currency"`
 	Company  Company `json:"company"`
 }
@@ -191,13 +192,13 @@ type SMSTypeItem struct {
 // AutoRechargeConfig is returned by [Client.GetAutoRecharge] and [Client.SetAutoRecharge].
 type AutoRechargeConfig struct {
 	Enabled bool `json:"enabled"`
-	// Threshold at which a recharge triggers (BRL).
+	// Threshold at which a recharge triggers (in credits).
 	Threshold float64 `json:"threshold"`
 	// PlanQuantity of credits bought on each recharge.
 	PlanQuantity int     `json:"planQuantity"`
 	CardID       *string `json:"cardId"`
 	AlertEnabled bool    `json:"alertEnabled"`
-	// AlertThreshold for the low-balance e-mail alert (BRL).
+	// AlertThreshold for the low-balance e-mail alert (in credits).
 	AlertThreshold float64 `json:"alertThreshold"`
 }
 
@@ -205,13 +206,13 @@ type AutoRechargeConfig struct {
 // pointer fields so unset values are stripped from the request body.
 type AutoRechargeUpdate struct {
 	Enabled *bool `json:"enabled,omitempty"`
-	// Threshold recharges when the balance is <= this value (BRL).
+	// Threshold recharges when the balance is <= this value (in credits).
 	Threshold *float64 `json:"threshold,omitempty"`
 	// PlanQuantity of credits bought on each recharge.
 	PlanQuantity *int    `json:"plan_quantity,omitempty"`
 	CardID       *string `json:"card_id,omitempty"`
 	AlertEnabled *bool   `json:"alert_enabled,omitempty"`
-	// AlertThreshold e-mails you when the balance is <= this value (BRL).
+	// AlertThreshold e-mails you when the balance is <= this value (in credits).
 	AlertThreshold *float64 `json:"alert_threshold,omitempty"`
 }
 
